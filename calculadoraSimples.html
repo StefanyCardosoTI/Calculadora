@@ -1,0 +1,81 @@
+<!-- Título simples da nossa calculadora -->
+<h2>Calculadora Simples</h2>
+
+<!-- Primeiro campo para digitar número -->
+<p>Número 1:</p>
+<input type="number" id="num1" placeholder="Digite o 1º número">
+
+<!-- Segundo campo para digitar número -->
+<p>Número 2:</p>
+<input type="number" id="num2" placeholder="Digite o 2º número">
+
+<br><br>
+
+<!-- Botões das operações da Fase 1 -->
+<button id="btnSomar">Somar (+)</button>
+<button id="btnSubtrair">Subtrair (−)</button>
+<button id="btnMultiplicar">Multiplicar (×)</button>
+<button id="btnDividir">Dividir (÷)</button>
+<button id="btnPorcentagem">Porcentagem (%)</button>
+
+
+<button id="btnLimpar" class="btn btn-outline-dark w-100 mt-2">Limpar</button>
+
+<!-- Campo onde o resultado vai aparecer (readonly impede o usuário de digitar nele) -->
+<p>Resultado:</p>
+<input type="text" id="resultado" readonly placeholder="O resultado aparece aqui">
+
+<script>
+/Botão de SOMAR (+)
+document.getElementById("btnSomar").addEventListener("click", function() {
+  // Pega o texto do campo num1 e transforma em número
+  let n1 = Number(document.getElementById("num1").value);
+  // Pega o texto do campo num2 e transforma em número
+  let n2 = Number(document.getElementById("num2").value);
+  // Faz a conta de soma
+  let resultado = n1 + n2;
+  // Escreve o resultado no visor
+  document.getElementById("resultado").value = resultado;
+});
+
+// Botão de SUBTRAIR (−)
+document.getElementById("btnSubtrair").addEventListener("click", function() {
+  // Pega os dois números novamente
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  // Faz a conta de subtração
+  let resultado = n1 - n2;
+  // Escreve o resultado no visor
+  document.getElementById("resultado").value = resultado;
+});
+
+document.getElementById("btnLimpar").addEventListener("click", function() {
+  document.getElementById("num1").value = "";
+  document.getElementById("num2").value = "";
+  document.getElementById("resultado").value = "";
+});
+
+//Botão de MULTIPLICAR (×) — usa asterisco (*)
+document.getElementById("btnMultiplicar").addEventListener("click", function() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  let resultado = n1 * n2;
+  document.getElementById("resultado").value = resultado;
+});
+
+//Botão de DIVIDIR (÷) — usa barra (/)
+document.getElementById("btnDividir").addEventListener("click", function() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  let resultado = n1 / n2;
+  document.getElementById("resultado").value = resultado;
+});
+
+//Botão de PORCENTAGEM (%) — calcula n2% de n1 usando (n1 * n2) / 100
+document.getElementById("btnPorcentagem").addEventListener("click", function() {
+  let n1 = Number(document.getElementById("num1").value);
+  let n2 = Number(document.getElementById("num2").value);
+  let resultado = (n1 * n2) / 100;
+  document.getElementById("resultado").value = resultado;
+});
+</script>
